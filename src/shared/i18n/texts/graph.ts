@@ -24,7 +24,7 @@ export const graphTexts = {
     allTypes: { en: 'All relationship types', es: 'Todos los tipos de relación' },
     includeFamily: { en: 'Include family', es: 'Incluir familia' },
     includeFactions: { en: 'Include factions', es: 'Incluir facciones' },
-    parent: { en: 'Parent and child', es: 'Progenitor e hijo' },
+    parent: { en: 'Parent and child', es: 'Padres e hijos' },
     parentOf: { en: 'Parent of', es: 'Padre o madre de' },
     partnership: { en: 'Partnership', es: 'Pareja' },
     membership: { en: 'Membership', es: 'Pertenencia' },
