@@ -7,8 +7,8 @@ import {
   type LegendEntry,
   MARKS,
   type Mark,
-  type Pattern,
   PATTERNS,
+  type Pattern,
 } from '../state/edge-style';
 import EdgeMark from './edge-mark.svelte';
 
@@ -51,7 +51,7 @@ let editing = $state(false);
   {#if open}
     <ul class="m-0 p-0 px-3 pb-2 list-none overflow-y-auto flex flex-col gap-1.5">
       {#each entries as entry (entry.key)}
-        {@const style = styles.get(entry.key)}
+        {const style = $derived(styles.get(entry.key))}
         {#if style}
           <li class="flex flex-col gap-1">
             <div class="flex items-center gap-2 text-xs">

@@ -6,7 +6,7 @@ members = ["crates/*"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.94"
 license = "MIT"
 authors = ["Sxnnyside Project"]
 repository = "https://github.com/sxnnyside-project/ontara"
@@ -18,20 +18,24 @@ categories = ["gui"]
 [workspace.dependencies]
 ontara-core = { path = "crates/ontara-core" }
 ontara-storage = { path = "crates/ontara-storage" }
-rusqlite = { version = "0.40", features = ["bundled", "backup"] }
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
+sha2 = "0.11"
 tempfile = "3"
 thiserror = "2"
 uuid = { version = "1", features = ["v5", "v7", "serde"] }
+# Reading the spreadsheets an author imports characters from: Excel and OpenDocument, and CSV.
+calamine = "0.41"
+csv = "1.4"
 tauri = { version = "2", features = [] }
 tauri-build = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 # Outbound calls to the model providers the author configures, made by the backend only.
 ureq = { version = "3", features = ["json"] }
 # The operating system's credential store holds provider keys; they are never written to a file.
-keyring = { version = "3", default-features = false, features = ["apple-native", "windows-native", "linux-native"] }
+# macOS Keychain, the Secret Service on Linux and the Windows Credential Manager.
+keyring = "4"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -43,6 +47,7 @@ unwrap_used = "warn"
 expect_used = "warn"
 missing_errors_doc = "allow"      # failure modes are documented on the error enums
 missing_panics_doc = "allow"      # panics are forbidden by the unwrap/expect lints above
+assert_is_empty = "allow"         # `assert!(x.is_empty())` reads better than comparing to a typed empty array
 module_name_repetitions = "allow" # domain types read better with their module's concept
 
 [profile.release]

@@ -21,3 +21,9 @@ test('an existing CommandError is kept as it is', () => {
 
   expect(toCommandError(original)).toBe(original);
 });
+
+test('a failure with a fixed message is worded in the interface language', () => {
+  const error = toCommandError({ code: 'not_a_project', message: 'raw backend text' });
+
+  expect(error.message).not.toBe('raw backend text');
+});

@@ -30,6 +30,7 @@ mod graph;
 mod hierarchy;
 mod identifier;
 mod item;
+mod kinship;
 mod model_editor;
 mod note;
 mod origin;
@@ -106,7 +107,11 @@ pub use identifier::{
     SourceReferenceId,
 };
 pub use item::{ItemOwnership, ItemPower, ItemProfile, ItemRarity};
-pub use model_editor::{EditError, EditorialImpact, ModelEditor, RemovalStrategy};
+pub use kinship::{Gender, Kin, Relative, relatives};
+pub use model_editor::{
+    EditError, EditorialImpact, ImportNote, ImportReport, ImportSheet, ImportTarget, ModelEditor,
+    RemovalStrategy, suggest_target,
+};
 pub use note::Note;
 pub use origin::Origin;
 pub use place::{

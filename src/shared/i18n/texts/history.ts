@@ -22,6 +22,7 @@ export const historyTexts = {
   },
   historyLabels: {
     edit: { en: 'Edit', es: 'Edición' },
+    cast_import: { en: 'Import characters', es: 'Importar personajes' },
     asset_import: { en: 'Import a file', es: 'Importar un archivo' },
     asset_attach: { en: 'Attach an asset', es: 'Adjuntar un recurso' },
     asset_detach: { en: 'Detach an asset', es: 'Quitar un recurso adjunto' },

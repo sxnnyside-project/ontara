@@ -46,6 +46,16 @@ pub enum ConnectionKind {
         value: PropertyValueId,
         definition: PropertyDefinitionId,
     },
+    /// The entity is a parent of `other`, by a family tie of the given kind.
+    ParentOf { tie: TypeKey },
+    /// The entity is a child of `other`.
+    ChildOf { tie: TypeKey },
+    /// The entity and `other` are partners.
+    PartnerOf { partnership: TypeKey },
+    /// The entity belongs to `other`, a faction or organization.
+    MemberOf { role: Option<String> },
+    /// `other` belongs to the entity.
+    HasMember { role: Option<String> },
     /// The section is placed inside `other`.
     InsideSection,
     /// The section contains `other`.
@@ -68,6 +78,8 @@ pub fn connections_of<R: ModelReader>(
 ) -> Result<Vec<Connection>, R::Error> {
     let mut found = Vec::new();
     relationship_connections(reader, entity, &mut found)?;
+    family_connections(reader, entity, &mut found)?;
+    membership_connections(reader, entity, &mut found)?;
     appearance_connections(reader, entity, &mut found)?;
     event_connections(reader, entity, &mut found)?;
     asset_connections(reader, entity, &mut found)?;
@@ -93,6 +105,66 @@ fn relationship_connections<R: ModelReader>(
                 relationship: relationship.id,
                 relationship_type: relationship.relationship_type,
                 outgoing,
+            },
+        });
+    }
+    Ok(())
+}
+
+fn family_connections<R: ModelReader>(
+    reader: &R,
+    entity: &EntityId,
+    found: &mut Vec<Connection>,
+) -> Result<(), R::Error> {
+    for tie in reader.family_tie_by_parent(entity)? {
+        found.push(Connection {
+            other: tie.child,
+            kind: ConnectionKind::ParentOf { tie: tie.kind },
+        });
+    }
+    for tie in reader.family_tie_by_child(entity)? {
+        found.push(Connection {
+            other: tie.parent,
+            kind: ConnectionKind::ChildOf { tie: tie.kind },
+        });
+    }
+    let partners = reader
+        .partnership_by_first(entity)?
+        .into_iter()
+        .map(|p| (p.second, p.kind))
+        .chain(
+            reader
+                .partnership_by_second(entity)?
+                .into_iter()
+                .map(|p| (p.first, p.kind)),
+        );
+    for (other, partnership) in partners {
+        found.push(Connection {
+            other,
+            kind: ConnectionKind::PartnerOf { partnership },
+        });
+    }
+    Ok(())
+}
+
+fn membership_connections<R: ModelReader>(
+    reader: &R,
+    entity: &EntityId,
+    found: &mut Vec<Connection>,
+) -> Result<(), R::Error> {
+    for membership in reader.membership_by_member(entity)? {
+        found.push(Connection {
+            other: membership.faction,
+            kind: ConnectionKind::MemberOf {
+                role: membership.role,
+            },
+        });
+    }
+    for membership in reader.membership_by_faction(entity)? {
+        found.push(Connection {
+            other: membership.member,
+            kind: ConnectionKind::HasMember {
+                role: membership.role,
             },
         });
     }

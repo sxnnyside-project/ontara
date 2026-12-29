@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Minimum permissions of the main window. Add permissions one by one, each justified in the PR.",
   "windows": ["main"],
-  "permissions": ["core:default", "dialog:allow-open"]
+  "permissions": ["core:default", "dialog:allow-open", "core:window:allow-start-dragging"]
 }

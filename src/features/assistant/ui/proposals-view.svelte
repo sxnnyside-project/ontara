@@ -3,6 +3,7 @@ import { catalog } from '@/features/catalog';
 import { toCommandError } from '@/shared/backend';
 import { getLocale, t } from '@/shared/i18n';
 import { notices } from '@/shared/notice';
+import { MOD } from '@/shared/platform';
 import { revision } from '@/shared/revision';
 import { Banner, Button, CheckField, EmptyState, ViewFrame } from '@/shared/ui';
 import {
@@ -81,7 +82,7 @@ async function decide(proposal: Proposal, approve: boolean) {
       const applied = result.changes.filter(
         (change) => positions.includes(change.position) && change.status === 'applied',
       ).length;
-      notices.success(t('proposals.appliedMessage', { count: applied }));
+      notices.success(t('proposals.appliedMessage', { count: applied, shortcut: `${MOD}Z` }));
     }
     revision.bump();
   } catch (error) {
@@ -158,8 +159,8 @@ function subject(change: ChangeView): string | null {
   {:else}
     <div class="flex flex-col gap-5 max-w-4xl">
       {#each proposals.items as proposal (proposal.id)}
-        {@const pending = pendingChanges(proposal)}
-        {@const picked = new Set(chosen(proposal))}
+        {const pending = $derived(pendingChanges(proposal))}
+        {const picked = $derived(new Set(chosen(proposal)))}
         <article class="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-panel)] flex flex-col">
           <header class="px-4 py-3 flex items-start gap-3 border-b border-[var(--color-border-subtle)]">
             <div class="flex-1 min-w-0">

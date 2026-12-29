@@ -104,6 +104,14 @@ fn unconnected_entities(context: &Context<'_>, findings: &mut Vec<Finding>) {
     for office in &snapshot.offices {
         connected.insert(office.body);
     }
+    for partnership in &snapshot.partnerships {
+        connected.insert(partnership.first);
+        connected.insert(partnership.second);
+    }
+    for membership in &snapshot.memberships {
+        connected.insert(membership.faction);
+        connected.insert(membership.member);
+    }
     for tie in &snapshot.family_ties {
         connected.insert(tie.parent);
         connected.insert(tie.child);

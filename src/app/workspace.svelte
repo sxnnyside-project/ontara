@@ -1,22 +1,26 @@
 <script lang="ts">
 import { LibraryView } from '@/features/asset';
 import { AssistantSettingsDialog, ProposalsView, proposals } from '@/features/assistant';
-import { catalog, ConfigurationView } from '@/features/catalog';
-import { consistency, ConsistencyView } from '@/features/consistency';
+import { ConfigurationView, catalog } from '@/features/catalog';
+import { ConsistencyView, consistency } from '@/features/consistency';
 import { StructureView } from '@/features/editorial';
 import { EntityCreateDialog } from '@/features/entity';
 import { GraphView } from '@/features/graph';
+import { changeText, HistoryDialog, history } from '@/features/history';
 import { MatrixView } from '@/features/matrix';
-import { history, HistoryDialog, changeText } from '@/features/history';
 import { LinksPanel, navigation, type ViewKey } from '@/features/navigation';
-import { project, ProjectDataDialog, ProjectSettingsDialog } from '@/features/project';
+import { ProjectDataDialog, ProjectSettingsDialog, project } from '@/features/project';
+import { TableView } from '@/features/table';
 import { TimelineView } from '@/features/timeline';
 import { toCommandError } from '@/shared/backend';
 import { getLocale, t, toggleLocale } from '@/shared/i18n';
 import { notices } from '@/shared/notice';
+import { hasMod, isMac, MOD } from '@/shared/platform';
 import { revision } from '@/shared/revision';
+import { theme } from '@/shared/theme';
 import { Button } from '@/shared/ui';
 import ActivityRail from './activity-rail.svelte';
+import { installAppMenu } from './app-menu';
 import CommandPalette, { type Command } from './command-palette.svelte';
 import EntityWorkspace from './entity-workspace.svelte';
 import Navigator from './navigator.svelte';
@@ -40,7 +44,6 @@ let showingHistory = $state(false);
 let settings = $state(false);
 let dataDialog = $state(false);
 let assistantSettings = $state(false);
-let dark = $state(true);
 let navigatorHidden = $state(false);
 let linksHidden = $state(false);
 
@@ -72,12 +75,6 @@ $effect(() => {
   history.refresh().catch(() => history.clear());
 });
 
-function toggleTheme() {
-  dark = !dark;
-  if (dark) document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', 'light');
-}
-
 async function closeProject() {
   try {
     await project.close();
@@ -97,9 +94,9 @@ const SHORTCUT_VIEWS: ViewKey[] = [
   'library',
   'configuration',
   'proposals',
+  // Last, so the older views keep their number.
+  'table',
 ];
-
-const MOD = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform) ? '⌘' : 'Ctrl+';
 
 function closePalette(then?: () => void) {
   finding = false;
@@ -110,7 +107,7 @@ const commands = $derived<Command[]>([
   ...SHORTCUT_VIEWS.map((target, index) => ({
     id: `view-${target}`,
     label: t('palette.goTo', { view: t(`rail.${target}` as 'rail.universe') }),
-    shortcut: `${MOD}${index + 1}`,
+    ...(index < 9 ? { shortcut: `${MOD}${index + 1}` } : {}),
     run: () => closePalette(() => navigation.show(target)),
   })),
   {
@@ -149,7 +146,7 @@ const commands = $derived<Command[]>([
     id: 'theme',
     label: t('palette.toggleTheme'),
     keywords: 'theme dark light tema oscuro claro',
-    run: () => closePalette(toggleTheme),
+    run: () => closePalette(theme.toggle),
   },
   {
     id: 'language',
@@ -181,6 +178,24 @@ const commands = $derived<Command[]>([
   },
 ]);
 
+$effect(() => {
+  const run = (id: string) => () => commands.find((command) => command.id === id)?.run();
+  return installAppMenu({
+    views: SHORTCUT_VIEWS.map((target, index) => ({
+      text: t(`rail.${target}` as 'rail.universe'),
+      ...(index < 9 ? { accelerator: `CmdOrCtrl+${index + 1}` } : {}),
+      action: () => navigation.show(target),
+    })),
+    newEntity: run('new-entity'),
+    settings: run('settings'),
+    data: run('data'),
+    close: run('close'),
+    find: () => (finding = true),
+    navigator: run('navigator'),
+    theme: theme.toggle,
+  });
+});
+
 /** Whether a key press belongs to a text field, where undo means undoing typing. */
 function isEditing(event: KeyboardEvent): boolean {
   const target = event.target;
@@ -189,7 +204,7 @@ function isEditing(event: KeyboardEvent): boolean {
 }
 
 function onkeydown(event: KeyboardEvent) {
-  const modifier = event.metaKey || event.ctrlKey;
+  const modifier = hasMod(event);
   const key = event.key.toLowerCase();
   if (event.key === 'Escape' && view === 'universe' && navigation.current && !isEditing(event)) {
     // A dialog handles its own Escape; this one only closes the page behind it.
@@ -214,10 +229,13 @@ function onkeydown(event: KeyboardEvent) {
     event.preventDefault();
     const target = SHORTCUT_VIEWS[Number(key) - 1];
     if (target) navigation.show(target);
-  } else if (event.altKey && event.key === 'ArrowLeft') {
+  } else if (modifier && key === ',') {
+    event.preventDefault();
+    settings = true;
+  } else if (isMac ? modifier && key === '[' : event.altKey && event.key === 'ArrowLeft') {
     event.preventDefault();
     navigation.back();
-  } else if (event.altKey && event.key === 'ArrowRight') {
+  } else if (isMac ? modifier && key === ']' : event.altKey && event.key === 'ArrowRight') {
     event.preventDefault();
     navigation.forward();
   }
@@ -228,11 +246,11 @@ function onkeydown(event: KeyboardEvent) {
 
 <div class="h-full flex flex-col">
   <TopBar
-    {dark}
+    dark={theme.dark}
     onsearch={() => (finding = true)}
     onsettings={() => (settings = true)}
     onclose={closeProject}
-    ontheme={toggleTheme}
+    ontheme={theme.toggle}
   />
 
   <div class="flex-1 min-h-0 flex">
@@ -279,6 +297,8 @@ function onkeydown(event: KeyboardEvent) {
         />
       {:else if view === 'graph'}
         <GraphView onopen={open} />
+      {:else if view === 'table'}
+        <TableView onopen={open} />
       {:else if view === 'matrix'}
         <MatrixView onopen={open} />
       {:else if view === 'timeline'}

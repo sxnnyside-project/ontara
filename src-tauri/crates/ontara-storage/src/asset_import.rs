@@ -1,5 +1,5 @@
 use std::fs::{self, File};
-use std::io;
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 use ontara_core::{AssetFile, Entity};
@@ -82,7 +82,16 @@ pub(crate) fn content_hash(path: &Path) -> Result<String, StorageError> {
 
     let mut file = File::open(path).map_err(|source| StorageError::io(path, source))?;
     let mut hasher = Sha256::new();
-    io::copy(&mut file, &mut hasher).map_err(|source| StorageError::io(path, source))?;
+    let mut buffer = vec![0; 64 * 1024];
+    loop {
+        let read = file
+            .read(&mut buffer)
+            .map_err(|source| StorageError::io(path, source))?;
+        if read == 0 {
+            break;
+        }
+        hasher.update(&buffer[..read]);
+    }
 
     let mut hex = String::with_capacity(64);
     for byte in hasher.finalize() {

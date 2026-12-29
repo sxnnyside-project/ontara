@@ -25,3 +25,6 @@ src-tauri/gen/
 
 # Animoria cache & staged cleanup
 .animoria/
+
+# Local cache of a design tool hook.
+.impeccable/

@@ -1,29 +1,30 @@
 <script lang="ts">
-import { typeLabelOf } from '@/shared/model';
 import { AssetCard, AttachmentsPanel } from '@/features/asset';
+import { AssistPanel } from '@/features/assistant';
 import { catalog } from '@/features/catalog';
+import { applicableSections, DossierView } from '@/features/dossier';
 import {
   CanonPanel,
+  draftOf,
+  type EntityDetail,
   EntityOverview,
   EntityRemoveDialog,
+  editOf,
   getEntity,
   NotesPanel,
   PropertiesPanel,
-  draftOf,
-  editOf,
   updateEntity,
-  type EntityDetail,
 } from '@/features/entity';
-import { AssistPanel } from '@/features/assistant';
-import { applicableSections, DossierView } from '@/features/dossier';
-import { EventPanel } from '@/features/timeline';
 import { navigation, ShowIn } from '@/features/navigation';
 import { RelationshipsPanel } from '@/features/relationship';
+import { EventPanel } from '@/features/timeline';
 import { toCommandError } from '@/shared/backend';
 import { t } from '@/shared/i18n';
+import { typeLabelOf } from '@/shared/model';
 import { notices } from '@/shared/notice';
 import { revision } from '@/shared/revision';
-import { Banner, Button, CanonBadge, InlineEdit, TabBar, entityIcon } from '@/shared/ui';
+import { Banner, Button, CanonBadge, entityIcon, InlineEdit, TabBar } from '@/shared/ui';
+import CharacterSheet from './character-sheet.svelte';
 
 interface Props {
   id: string;
@@ -121,7 +122,7 @@ const tabs = $derived([
 {#if failure && !detail}
   <div class="p-6"><Banner kind="error">{failure}</Banner></div>
 {:else if detail}
-  {@const current = detail}
+  {const current = $derived(detail)}
   <div class="flex flex-col min-h-full">
     <header class="px-6 pt-5 pb-0 flex flex-col gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] sticky top-0 z-10">
       <div class="flex items-start gap-3">
@@ -174,6 +175,11 @@ const tabs = $derived([
         <AssetCard entity={current.entity.id} />
       {/if}
       {#if tab === 'overview'}
+        {#if current.type_chain.includes('being')}
+          {#key current.entity.id}
+            <CharacterSheet detail={current} {onopen} />
+          {/key}
+        {/if}
         <EntityOverview detail={current} />
       {:else if tab === 'event'}
         <EventPanel

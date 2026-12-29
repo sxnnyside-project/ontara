@@ -3,6 +3,7 @@ mod being;
 mod belief;
 mod event;
 mod faction;
+mod import;
 mod item;
 mod place;
 mod polity;
@@ -16,6 +17,8 @@ mod relationships;
 mod retirement;
 mod supporting;
 mod terminology;
+
+pub use import::{ImportNote, ImportReport, ImportSheet, ImportTarget, suggest_target};
 
 use std::fmt::Display;
 

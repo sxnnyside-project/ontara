@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
 import { onMount } from 'svelte';
+import { hasMod } from '@/shared/platform';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const heading = `dialog-${Math.random().toString(36).slice(2, 9)}`;
 
 /** Ctrl or Cmd with Enter does what the dialog's main action does, from wherever focus is. */
 function onkeydown(event: KeyboardEvent) {
-  if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return;
+  if (event.key !== 'Enter' || !hasMod(event)) return;
   const primary = element?.querySelector<HTMLButtonElement>(
     'footer button[data-variant="primary"]:not(:disabled)',
   );

@@ -1,11 +1,11 @@
 <script lang="ts">
-import { typeLabelOf } from '@/shared/model';
 import { catalog } from '@/features/catalog';
-import { listEntities, type EntitySummary } from '@/features/entity';
+import { type EntitySummary, listEntities } from '@/features/entity';
 import { navigation, ShowIn } from '@/features/navigation';
 import { project } from '@/features/project';
 import { toCommandError } from '@/shared/backend';
 import { t } from '@/shared/i18n';
+import { typeLabelOf } from '@/shared/model';
 import { revision } from '@/shared/revision';
 import {
   Banner,
@@ -13,11 +13,12 @@ import {
   CanonBadge,
   CheckField,
   EmptyState,
-  InlineSelect,
-  ViewFrame,
   entityIcon,
+  InlineSelect,
+  Segmented,
+  ViewFrame,
 } from '@/shared/ui';
-import { type Graph, type GraphEdge, exploreGraph } from '../api/graph-api';
+import { exploreGraph, type Graph, type GraphEdge } from '../api/graph-api';
 import {
   assignStyles,
   dashArray,
@@ -27,12 +28,17 @@ import {
   LOCATION,
   legendOf,
   loadOverrides,
+  MEMBERSHIP,
+  PARENT,
   PARTICIPATION,
+  PARTNERSHIP,
   saveOverrides,
 } from '../state/edge-style';
 import { radialLayout } from '../state/graph-layout';
+import { graphMode } from '../state/graph-mode.svelte';
 import EdgeLegend from './edge-legend.svelte';
 import EdgeMark from './edge-mark.svelte';
+import FamilyTree from './family-tree.svelte';
 
 interface Props {
   /** Follows an entity: shows its page. */
@@ -43,6 +49,8 @@ const { onopen }: Props = $props();
 
 let depth = $state('1');
 let includeEvents = $state(true);
+let includeFamily = $state(true);
+let includeFactions = $state(true);
 let types = $state<string[]>([]);
 let graph = $state<Graph | null>(null);
 let failure = $state<string | null>(null);
@@ -72,6 +80,7 @@ $effect(() => {
 });
 
 const center = $derived(navigation.current);
+const family = $derived(graphMode.value === 'family');
 
 $effect(() => {
   void revision.value;
@@ -80,6 +89,8 @@ $effect(() => {
     depth: Number(depth),
     relationship_types: [...types],
     include_events: includeEvents,
+    include_family: includeFamily,
+    include_factions: includeFactions,
   };
   if (!id) {
     graph = null;
@@ -136,6 +147,9 @@ const showLabels = $derived(alwaysLabels || (graph?.edges.length ?? 0) <= LABELS
 function kindLabel(key: string): string {
   if (key === PARTICIPATION) return t('graphView.participation');
   if (key === LOCATION) return t('graphView.location');
+  if (key === PARENT) return t('graphView.parent');
+  if (key === PARTNERSHIP) return t('graphView.partnership');
+  if (key === MEMBERSHIP) return t('graphView.membership');
   return catalog.relationshipLabel(key, true);
 }
 
@@ -159,6 +173,14 @@ function edgeLabel(edge: GraphEdge): string {
       return edge.role;
     case 'location':
       return t('graphView.location');
+    case 'parent':
+      return edge.tie === 'biological'
+        ? t('graphView.parentOf')
+        : `${t('graphView.parentOf')} (${catalog.termLabel('family_tie_kind', edge.tie)})`;
+    case 'partnership':
+      return catalog.termLabel('partnership_kind', edge.partnership);
+    case 'membership':
+      return t('graphView.membership');
   }
 }
 
@@ -220,18 +242,31 @@ function onup() {
   title={t('graphView.title')}
   description={center && chosen ? t('graphView.around', { name: graph?.nodes.find((node) => node.id === center)?.name ?? '' }) : t('graphView.subtitle')}
   asideWidth={288}
-  asideOpen={chosen !== null && asideOpen}
+  asideOpen={!family && chosen !== null && asideOpen}
   asideTitle={t('graphView.selected')}
   onasideclose={() => (asideOpen = false)}
   flush
 >
   {#snippet toolbar()}
+    <Segmented
+      label={t('family.mode')}
+      bind:value={graphMode.value}
+      options={[
+        { value: 'network', label: t('family.network') },
+        { value: 'family', label: t('family.tree') },
+      ]}
+    />
+    {#if family}
+      <span class="text-xs text-[var(--color-text-muted)]">{t('family.hint')}</span>
+    {:else}
     <InlineSelect
       label={t('graphView.depth')}
       bind:value={depth}
       options={[1, 2, 3, 4].map((step) => ({ value: String(step), label: t('graphView.steps', { count: step }) }))}
     />
     <CheckField label={t('graphView.includeEvents')} bind:checked={includeEvents} />
+    <CheckField label={t('graphView.includeFamily')} bind:checked={includeFamily} />
+    <CheckField label={t('graphView.includeFactions')} bind:checked={includeFactions} />
     <div class="relative text-xs" data-filter>
       <button
         type="button"
@@ -246,7 +281,7 @@ function onup() {
       {#if filterOpen}
         <div class="absolute left-0 z-30 mt-1 w-80 max-h-72 overflow-y-auto p-2 flex flex-wrap gap-1.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface-panel)] shadow-[var(--shadow-md)]">
           {#each relationshipTypes as option (option.key)}
-            {@const style = styles.get(option.key)}
+            {const style = $derived(styles.get(option.key))}
             <button
               type="button"
               aria-pressed={types.includes(option.key)}
@@ -267,6 +302,7 @@ function onup() {
       {/if}
     </div>
     <CheckField label={t('graphView.alwaysLabels')} bind:checked={alwaysLabels} />
+    {/if}
     <span class="flex-1"></span>
     <ShowIn views={['universe', 'matrix', 'timeline']} />
   {/snippet}
@@ -306,6 +342,8 @@ function onup() {
         <Button icon={entityIcon(catalog.chain(item.entity_type))} onclick={() => navigation.open(item.id)}>{item.name}</Button>
       {/each}
     </EmptyState>
+  {:else if family}
+    <FamilyTree focus={center} />
   {:else if failure && !graph}
     <div class="p-6"><Banner kind="error">{failure}</Banner></div>
   {:else if graph}
@@ -338,15 +376,15 @@ function onup() {
             {/each}
           </defs>
           {#each graph.edges as edge, index (index)}
-            {@const source = positions.get(edge.source)}
-            {@const target = positions.get(edge.target)}
-            {@const style = styles.get(edgeKey(edge))}
+            {const source = $derived(positions.get(edge.source))}
+            {const target = $derived(positions.get(edge.target))}
+            {const style = $derived(styles.get(edgeKey(edge)))}
             {#if source && target && style}
-              {@const from = edgeEnd(target, source)}
-              {@const to = edgeEnd(source, target)}
-              {@const active = touches(edge) || hovered === index}
-              {@const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }}
-              {@const directed = edge.via !== 'relationship' || !undirected.has(edge.relationship_type)}
+              {const from = $derived(edgeEnd(target, source))}
+              {const to = $derived(edgeEnd(source, target))}
+              {const active = $derived(touches(edge) || hovered === index)}
+              {const middle = $derived({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 })}
+              {const directed = $derived(edge.via === 'relationship' ? !undirected.has(edge.relationship_type) : edge.via !== 'partnership')}
               <g opacity={selected !== null && !touches(edge) && hovered !== index ? 0.55 : 1}>
                 <line
                   x1={from.x}
@@ -392,7 +430,7 @@ function onup() {
           {/each}
         </svg>
         {#each graph.nodes as node (node.id)}
-          {@const point = positions.get(node.id)}
+          {const point = $derived(positions.get(node.id))}
           {#if point}
             <button
               type="button"

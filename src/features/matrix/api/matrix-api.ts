@@ -9,8 +9,7 @@ export interface RowFilter {
 
 /** What the columns are. Mirrors `MatrixColumns`. */
 export type MatrixColumns =
-  | { source: 'structure'; section: EntityId | null; level: TypeKey | null }
-  | { source: 'events' };
+  { source: 'structure'; section: EntityId | null; level: TypeKey | null } | { source: 'events' };
 
 /** Mirrors `MatrixQuery`. */
 export interface MatrixQuery {

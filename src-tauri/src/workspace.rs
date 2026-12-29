@@ -50,6 +50,7 @@ impl From<StorageError> for CommandError {
         let code = match error {
             StorageError::MigrationRequired { .. } => "migration_required",
             StorageError::NotAProject(_) => "not_a_project",
+            StorageError::UnreadableSpreadsheet(_) => "unreadable_spreadsheet",
             StorageError::LocationNotEmpty(_) => "location_not_empty",
             StorageError::ProjectAlreadyExists(_) => "project_exists",
             _ => "storage",

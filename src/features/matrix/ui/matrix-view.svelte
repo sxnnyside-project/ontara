@@ -18,9 +18,9 @@ import {
   ViewFrame,
 } from '@/shared/ui';
 import {
+  getAppearanceMatrix,
   type Matrix,
   type MatrixCell,
-  getAppearanceMatrix,
   setAppearanceKind,
 } from '../api/matrix-api';
 import {
@@ -207,11 +207,11 @@ function describe(found: MatrixCell[]): string {
                 </button>
               </th>
               {#each matrix.columns as column (column.id)}
-                {@const found = cells.get(cellKey(row.id, column.id)) ?? []}
-                {@const first = found[0]}
+                {const found = $derived(cells.get(cellKey(row.id, column.id)) ?? [])}
+                {const first = $derived(found[0])}
                 <td class="p-0.5 border-b border-[var(--color-border-subtle)] text-center">
                   {#if first}
-                    {@const look = kindLook(first.kind, kindPresence.get(first.kind) ?? first.is_presence)}
+                    {const look = $derived(kindLook(first.kind, kindPresence.get(first.kind) ?? first.is_presence))}
                     <button
                       type="button"
                       title={describe(found)}

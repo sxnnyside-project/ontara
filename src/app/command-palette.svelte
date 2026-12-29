@@ -1,6 +1,6 @@
 <script lang="ts">
 import { catalog } from '@/features/catalog';
-import { excerptParts, searchEntities, type SearchResult } from '@/features/search';
+import { excerptParts, type SearchResult, searchEntities } from '@/features/search';
 import { t } from '@/shared/i18n';
 import { typeLabelOf } from '@/shared/model';
 import { Dialog, entityIcon } from '@/shared/ui';
@@ -124,7 +124,7 @@ const listId = 'palette-results';
   <div id={listId} role="listbox" aria-label={t('palette.label')} class="flex flex-col gap-0.5 -mx-1 max-h-[22rem] overflow-y-auto">
     {#each rows as row, index (row.id)}
       {#if row.kind === 'entity'}
-        {@const result = row.result}
+        {const result = $derived(row.result)}
         <div
           id="palette-{row.id}"
           role="option"

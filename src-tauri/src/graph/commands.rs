@@ -1,7 +1,7 @@
-use ontara_core::GraphQuery;
+use ontara_core::{EntityId, GraphQuery};
 use tauri::State;
 
-use super::GraphView;
+use super::{FamilyTreeView, GraphView};
 use crate::workspace::{CommandError, Workspace};
 
 #[tauri::command(async)]
@@ -10,4 +10,12 @@ pub fn explore_graph(
     query: GraphQuery,
 ) -> Result<GraphView, CommandError> {
     super::neighborhood(&workspace, &query)
+}
+
+#[tauri::command(async)]
+pub fn get_family_tree(
+    workspace: State<'_, Workspace>,
+    entity: EntityId,
+) -> Result<FamilyTreeView, CommandError> {
+    super::family_tree(&workspace, entity)
 }

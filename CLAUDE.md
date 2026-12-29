@@ -22,6 +22,7 @@ Everything runs through `just` from the repo root. `just check` is the gate; CI 
 | `just install` | Install JS and Rust dependencies, tools and git hooks |
 | `just dev` | Run the desktop app with hot reload |
 | `just build` | Build the frontend and the release binary (no installers) |
+| `just app` | macOS: build `Ontara.app` (unsigned) |
 | `just test` | Frontend (`bun test`) and Rust (`cargo test`) suites |
 | `just typecheck` | `svelte-check` and `cargo check` |
 | `just lint` | Biome, file naming (`ls-lint`) and clippy |

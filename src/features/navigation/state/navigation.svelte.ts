@@ -9,6 +9,7 @@ export type ViewKey =
   | 'structure'
   | 'graph'
   | 'matrix'
+  | 'table'
   | 'timeline'
   | 'consistency'
   | 'library'

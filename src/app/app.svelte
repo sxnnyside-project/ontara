@@ -7,7 +7,8 @@ import { history } from '@/features/history';
 import { navigation } from '@/features/navigation';
 import { project, WelcomeScreen } from '@/features/project';
 import { toCommandError } from '@/shared/backend';
-import { t } from '@/shared/i18n';
+import { getLocale, t } from '@/shared/i18n';
+import { isMac } from '@/shared/platform';
 import { revision } from '@/shared/revision';
 import { Banner, ToastHost } from '@/shared/ui';
 import Workspace from './workspace.svelte';
@@ -34,6 +35,11 @@ async function closed() {
   navigation.clear();
 }
 
+// Screen readers pronounce the interface in the language the page declares.
+$effect(() => {
+  document.documentElement.lang = getLocale();
+});
+
 onMount(async () => {
   try {
     await project.restore();
@@ -53,6 +59,10 @@ onMount(async () => {
   {:else if project.current && catalog.loaded}
     <Workspace onclosed={closed} />
   {:else}
+    {#if isMac}
+      <!-- Stands in for the title bar, so the window can be dragged. -->
+      <div data-tauri-drag-region class="fixed top-0 inset-x-0 h-7"></div>
+    {/if}
     {#if failure}
       <div class="p-4"><Banner kind="error">{failure}</Banner></div>
     {/if}

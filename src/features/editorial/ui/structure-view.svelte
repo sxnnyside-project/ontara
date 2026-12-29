@@ -4,7 +4,7 @@ import { toCommandError } from '@/shared/backend';
 import { t } from '@/shared/i18n';
 import { notices } from '@/shared/notice';
 import { revision } from '@/shared/revision';
-import { Banner, Button, ConfirmDialog, EmptyState, ViewFrame, entityIcon } from '@/shared/ui';
+import { Banner, Button, ConfirmDialog, EmptyState, entityIcon, ViewFrame } from '@/shared/ui';
 import {
   type EditorialImpact,
   getEditorialTree,
@@ -123,7 +123,7 @@ const hasChildren = $derived(removing ? removing.impact.descendants > 0 : false)
     {:else}
       <div class="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-panel)] divide-y divide-[var(--color-border-subtle)]">
         {#each rows as { node, depth } (node.section.entity.id)}
-          {@const section = node.section}
+          {const section = $derived(node.section)}
           <div class="group flex items-center gap-2 px-3 py-2 {selectedId === section.entity.id ? 'bg-[var(--color-surface-elevated)]' : ''}" style="padding-left: {0.75 + depth * 1.25}rem">
             <span class="{entityIcon(catalog.chain(section.entity.entity_type))} w-4 h-4 shrink-0 text-[var(--color-text-muted)]"></span>
             <button

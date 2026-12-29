@@ -2,11 +2,11 @@
 import { catalog } from '@/features/catalog';
 import { toCommandError } from '@/shared/backend';
 import { t, tDynamic } from '@/shared/i18n';
-
 import { revision } from '@/shared/revision';
 import { entityIcon } from '@/shared/ui';
 import { type Connection, getConnections } from '../api/navigation-api';
 import { groupConnections } from '../state/connection-groups';
+import { describeKin } from '../state/describe-kin';
 
 interface Props {
   entity: string;
@@ -43,6 +43,12 @@ function describe(connection: Connection): string {
   switch (connection.via) {
     case 'relationship':
       return catalog.relationshipLabel(connection.relationship_type, connection.outgoing);
+    case 'parent_of':
+    case 'child_of':
+    case 'partner_of':
+    case 'member_of':
+    case 'has_member':
+      return describeKin(connection);
     case 'appears_in':
       return t('links.appearsIn');
     case 'hosts':

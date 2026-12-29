@@ -15,13 +15,13 @@ import {
   Segmented,
   ViewFrame,
 } from '@/shared/ui';
-import { type Timeline, type TimelineEntry, getTimeline } from '../api/timeline-api';
+import { getTimeline, type Timeline, type TimelineEntry } from '../api/timeline-api';
 import {
-  type TimelineOrder,
   causesOf,
   countOutOfOrder,
   inOrder,
   spanLabel,
+  type TimelineOrder,
 } from '../state/timeline-model';
 import EventPanel from './event-panel.svelte';
 
@@ -166,7 +166,7 @@ function choose(entry: TimelineEntry) {
     {/if}
     <ol class="m-0 p-0 list-none relative flex flex-col gap-3 border-l border-[var(--color-border-strong)] ml-20">
       {#each entries as entry (entry.entity.id)}
-        {@const causes = timeline ? causesOf(entry, timeline.links, names) : []}
+        {const causes = $derived(timeline ? causesOf(entry, timeline.links, names) : [])}
         <li class="relative pl-6">
           <span class="absolute -left-[5px] top-3 w-2.5 h-2.5 rounded-full border-2 border-[var(--color-meridian-blue)] bg-[var(--color-surface-base)]
             {selected === entry.entity.id ? '!bg-[var(--color-crown-red)] !border-[var(--color-crown-red)]' : ''}"></span>

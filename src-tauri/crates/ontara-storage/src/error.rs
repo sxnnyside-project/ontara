@@ -5,6 +5,9 @@ use thiserror::Error;
 /// A persistence operation failed. Each message says what failed and what to do next.
 #[derive(Debug, Error)]
 pub enum StorageError {
+    #[error("the spreadsheet could not be read: {0}")]
+    UnreadableSpreadsheet(String),
+
     #[error("`{0}` is not an Ontara project: it has no ontara.project.json")]
     NotAProject(PathBuf),
 

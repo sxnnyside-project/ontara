@@ -5,7 +5,9 @@ all-features = false
 version = 2
 yanked = "deny"
 ignore = [
-    { id = "RUSTSEC-2024-0370", reason = "proc-macro-error is pulled in by Tauri's Linux GTK3 stack (glib-macros); revisit when Tauri moves off GTK3" },
+    { id = "RUSTSEC-2026-0370", reason = "merged into zbus 6; arrives through keyring's Linux Secret Service store, revisit when it moves to zbus 6" },
+    { id = "RUSTSEC-2026-0371", reason = "merged into zbus 6; arrives through keyring's Linux Secret Service store, revisit when it moves to zbus 6" },
+    { id = "RUSTSEC-2026-0372", reason = "merged into zbus 6; arrives through keyring's Linux Secret Service store, revisit when it moves to zbus 6" },
 ]
 
 [licenses]

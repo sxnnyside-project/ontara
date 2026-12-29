@@ -56,7 +56,7 @@ function onkeydown(event: KeyboardEvent) {
           type="button"
           aria-label="Remove tag {tag}"
           onclick={() => remove(tag)}
-          class="inline-flex bg-transparent border-0 p-0 cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-finding-error)]"
+          class="inline-flex items-center justify-center w-[24px] h-[24px] -my-1 -mr-1 bg-transparent border-0 p-0 cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-finding-error)]"
         >
           <span class="i-mingcute:close-line w-3 h-3"></span>
         </button>

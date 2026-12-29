@@ -9,7 +9,7 @@ const icons = {
 } as const;
 </script>
 
-<div class="fixed bottom-10 right-4 z-50 flex flex-col gap-2 w-80 pointer-events-none">
+<div aria-live="polite" class="fixed bottom-10 right-4 z-50 flex flex-col gap-2 w-80 pointer-events-none">
   {#each notices.items as notice (notice.id)}
     <div
       role={notice.kind === 'error' ? 'alert' : 'status'}
@@ -21,7 +21,7 @@ const icons = {
         type="button"
         aria-label={t('common.dismiss')}
         onclick={() => notices.dismiss(notice.id)}
-        class="bg-transparent border-0 p-0 cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+        class="w-[24px] h-[24px] -my-1 -mr-1 shrink-0 flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
       >
         <span class="i-mingcute:close-line w-3.5 h-3.5"></span>
       </button>

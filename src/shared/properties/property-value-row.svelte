@@ -1,5 +1,4 @@
 <script lang="ts">
-import { definitionLabel } from './property-labels';
 import { t } from '@/shared/i18n';
 import type {
   EntityRef,
@@ -12,6 +11,7 @@ import type {
 } from '@/shared/model';
 import { typeLabelOf } from '@/shared/model';
 import { Button, CheckField, InstantField, SelectField, TextField } from '@/shared/ui';
+import { definitionLabel } from './property-labels';
 
 interface Props {
   definition: PropertyDefinition;

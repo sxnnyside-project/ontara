@@ -3,6 +3,8 @@ import type { Connection } from '../api/navigation-api';
 /** The ways entities are linked, in the order they are shown. */
 export type ConnectionGroup =
   | 'relationships'
+  | 'family'
+  | 'factions'
   | 'appearances'
   | 'events'
   | 'assets'
@@ -11,6 +13,8 @@ export type ConnectionGroup =
 
 export const GROUP_ORDER: readonly ConnectionGroup[] = [
   'relationships',
+  'family',
+  'factions',
   'appearances',
   'events',
   'assets',
@@ -22,6 +26,13 @@ export function groupOf(connection: Connection): ConnectionGroup {
   switch (connection.via) {
     case 'relationship':
       return 'relationships';
+    case 'parent_of':
+    case 'child_of':
+    case 'partner_of':
+      return 'family';
+    case 'member_of':
+    case 'has_member':
+      return 'factions';
     case 'appears_in':
     case 'hosts':
       return 'appearances';

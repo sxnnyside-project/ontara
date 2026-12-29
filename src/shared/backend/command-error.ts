@@ -1,3 +1,5 @@
+import { tDynamic } from '@/shared/i18n';
+
 /**
  * Why a backend command failed. Mirrors `CommandError` in `src-tauri/src/workspace.rs`.
  *
@@ -27,7 +29,10 @@ function isCommandErrorPayload(value: unknown): value is { code: string; message
 /** Normalizes whatever the IPC layer rejected with into a `CommandError`. */
 export function toCommandError(error: unknown): CommandError {
   if (error instanceof CommandError) return error;
-  if (isCommandErrorPayload(error)) return new CommandError(error.code, error.message);
+  if (isCommandErrorPayload(error)) {
+    // Codes whose message is fixed are worded here; the others keep the backend's specifics.
+    return new CommandError(error.code, tDynamic(`errors.${error.code}`, error.message));
+  }
   if (typeof error === 'string') return new CommandError('unknown', error);
   if (error instanceof Error) return new CommandError('unknown', error.message);
   return new CommandError('unknown', 'Something went wrong.');

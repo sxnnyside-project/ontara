@@ -16,6 +16,7 @@ mod example;
 mod export;
 mod graph;
 mod history;
+mod import;
 mod matrix;
 mod mcp;
 mod navigation;
@@ -23,13 +24,13 @@ mod project;
 mod proposal;
 mod relationship;
 mod search;
+mod table;
 mod timeline;
 mod workflow;
 mod workspace;
 
 /// Serves the local MCP server for the project folder in `args[0]`, over standard input and
 /// output. Returns the process exit code.
-#[must_use]
 pub fn run_mcp(args: &[String]) -> std::process::ExitCode {
     let Some(project) = args.first() else {
         eprintln!("usage: ontara-mcp <project folder>");
@@ -128,7 +129,11 @@ pub fn run() {
             example::commands::load_example_universe,
             export::commands::export_universe,
             graph::commands::explore_graph,
+            graph::commands::get_family_tree,
             matrix::commands::get_appearance_matrix,
+            table::commands::get_character_table,
+            import::commands::preview_spreadsheet,
+            import::commands::import_characters,
             matrix::commands::save_appearance,
             matrix::commands::set_appearance_kind,
             matrix::commands::remove_appearance,

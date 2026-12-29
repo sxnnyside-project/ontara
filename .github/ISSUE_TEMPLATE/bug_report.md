@@ -20,7 +20,7 @@ assignees: ""
 
 - OS:
 - Ontara version:
-- Rust / Bun: <!-- e.g. Rust 1.93, Bun 1.4 -->
+- Rust / Bun: <!-- e.g. Rust 1.101, Bun 1.4 -->
 
 ## Additional context
 

@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test';
 import {
-  PALETTE,
   assignStyles,
   edgeKey,
   legendOf,
   loadOverrides,
+  PALETTE,
   saveOverrides,
 } from '@/features/graph/state/edge-style';
 

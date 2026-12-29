@@ -22,7 +22,7 @@ export const libraryTexts = {
     chooseFiles: { en: 'Choose files to import', es: 'Elige los archivos a importar' },
     imported: {
       en: '{added} imported, {repeated} already in the project',
-      es: '{added} importado(s), {repeated} ya estaban en el proyecto',
+      es: '{added} {added|importado|importados}, {repeated} ya {repeated|estaba|estaban} en el proyecto',
     },
     emptyTitle: { en: 'No assets yet', es: 'Aún no hay archivos' },
     emptyHint: {
@@ -34,10 +34,10 @@ export const libraryTexts = {
       es: 'El archivo no está en la carpeta del proyecto.',
     },
     missingBanner: {
-      en: '{count} file(s) are missing from the project folder.',
-      es: '{count} archivo(s) no están en la carpeta del proyecto.',
+      en: '{count} {count|file is|files are} missing from the project folder.',
+      es: '{count} {count|archivo no está|archivos no están} en la carpeta del proyecto.',
     },
-    attachedCount: { en: '{count} attached', es: '{count} adjunto(s)' },
+    attachedCount: { en: '{count} attached', es: '{count} {count|adjunto|adjuntos}' },
     importAndAttach: { en: 'Import and attach', es: 'Importar y adjuntar' },
     attachExisting: { en: 'Attach an existing asset', es: 'Adjuntar un archivo existente' },
     attach: { en: 'Attach', es: 'Adjuntar' },

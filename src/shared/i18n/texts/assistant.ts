@@ -42,6 +42,12 @@ export const assistantTexts = {
     test: { en: 'Test', es: 'Probar' },
     tested: { en: 'It answers: {what}', es: 'Responde: {what}' },
     removeProvider: { en: 'Remove', es: 'Quitar' },
+    removeProviderTitle: { en: 'Remove {name}?', es: '¿Quitar {name}?' },
+    removeProviderConfirm: { en: 'Remove provider', es: 'Quitar proveedor' },
+    removeProviderHint: {
+      en: 'Its saved key is deleted from this computer. This cannot be undone.',
+      es: 'Su clave guardada se borra de esta computadora. No se puede deshacer.',
+    },
     policyTitle: { en: 'This project', es: 'Este proyecto' },
     policyHint: {
       en: 'Both are off until you turn them on, project by project.',
@@ -108,8 +114,8 @@ export const assistantTexts = {
       es: 'Las sugerencias están listas para revisar.',
     },
     dropped: {
-      en: '{count} suggestion(s) could not be used and were left out.',
-      es: '{count} sugerencia(s) no se pudieron usar y se dejaron fuera.',
+      en: '{count} {count|suggestion|suggestions} could not be used and {count|was|were} left out.',
+      es: '{count} {count|sugerencia no se pudo usar y se dejó|sugerencias no se pudieron usar y se dejaron} fuera.',
     },
     review: { en: 'Review', es: 'Revisar' },
     noEntity: { en: 'Open an entity to use this.', es: 'Abre una entidad para usar esto.' },
@@ -125,7 +131,7 @@ export const assistantTexts = {
       en: 'Ask the assistant from an entity, or connect an MCP client in the assistant settings.',
       es: 'Pregunta al asistente desde una entidad, o conecta un cliente MCP en los ajustes del asistente.',
     },
-    pending: { en: '{count} pending', es: '{count} pendientes' },
+    pending: { en: '{count} pending', es: '{count} {count|pendiente|pendientes}' },
     apply: { en: 'Apply selected', es: 'Aplicar lo seleccionado' },
     reject: { en: 'Reject selected', es: 'Rechazar lo seleccionado' },
     discard: { en: 'Discard', es: 'Descartar' },
@@ -149,8 +155,8 @@ export const assistantTexts = {
       es: 'Se crea como provisional, marcada como escrita por un asistente.',
     },
     appliedMessage: {
-      en: '{count} change(s) applied. Ctrl+Z takes them back.',
-      es: '{count} cambio(s) aplicados. Ctrl+Z los deshace.',
+      en: '{count} {count|change|changes} applied. {shortcut} takes {count|it|them} back.',
+      es: '{count} {count|cambio aplicado|cambios aplicados}. {shortcut} {count|lo|los} deshace.',
     },
     unknownEntity: { en: 'an entity that no longer exists', es: 'una entidad que ya no existe' },
     created: { en: '(new)', es: '(nueva)' },
@@ -158,6 +164,6 @@ export const assistantTexts = {
       en: 'Some selected changes need an entity that is not selected.',
       es: 'Algunos cambios elegidos necesitan una entidad que no está elegida.',
     },
-    selected: { en: '{count} selected', es: '{count} elegidos' },
+    selected: { en: '{count} selected', es: '{count} {count|elegido|elegidos}' },
   },
 } satisfies TextGroup;

@@ -52,12 +52,12 @@ export const structureTexts = {
     removeFromStructure: { en: 'Take out of the structure', es: 'Sacar de la estructura' },
     removeAndDelete: { en: 'Remove the entity as well', es: 'Quitar también la entidad' },
     removeHasChildren: {
-      en: 'It still has {count} section(s) inside. Move or remove them first.',
-      es: 'Aún tiene {count} sección(es) dentro. Muévelas o quítalas primero.',
+      en: 'It still has {count} {count|section|sections} inside. Move or remove {count|it|them} first.',
+      es: 'Aún tiene {count} {count|sección|secciones} dentro. {count|Muévela o quítala|Muévelas o quítalas} primero.',
     },
     removeImpact: {
-      en: 'It has {appearances} appearance(s) and is the context of {contexts} relationship(s).',
-      es: 'Tiene {appearances} aparición(es) y es el contexto de {contexts} relación(es).',
+      en: 'It has {appearances} {appearances|appearance|appearances} and is the context of {contexts} {contexts|relationship|relationships}.',
+      es: 'Tiene {appearances} {appearances|aparición|apariciones} y es el contexto de {contexts} {contexts|relación|relaciones}.',
     },
   },
 } satisfies TextGroup;

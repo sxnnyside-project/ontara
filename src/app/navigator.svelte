@@ -1,7 +1,7 @@
 <script lang="ts">
 import { catalog } from '@/features/catalog';
 import { getEditorialTree, SectionTree } from '@/features/editorial';
-import { listEntities, type EntitySummary } from '@/features/entity';
+import { type EntitySummary, listEntities } from '@/features/entity';
 import { toCommandError } from '@/shared/backend';
 import { t } from '@/shared/i18n';
 import { typeLabelOf } from '@/shared/model';
@@ -10,10 +10,10 @@ import {
   Button,
   CanonBadge,
   EmptyState,
+  entityIcon,
   InlineSelect,
   SearchInput,
   Segmented,
-  entityIcon,
 } from '@/shared/ui';
 
 interface Props {

@@ -1,6 +1,11 @@
 //! Exploring the neighborhood of an entity as a graph.
 
-use ontara_core::{EntityId, GraphEdge, GraphQuery, MAX_GRAPH_NODES, explore};
+use std::collections::BTreeMap;
+
+use ontara_core::{
+    BeingProfile, EntityId, FamilyTie, Gender, GraphEdge, GraphQuery, Kin, MAX_GRAPH_NODES,
+    Partnership, Reader, TypeKey, explore, relatives,
+};
 use serde::Serialize;
 
 use crate::entity::{EntityRef, resolve, type_labels};
@@ -57,10 +62,82 @@ pub fn neighborhood(workspace: &Workspace, query: &GraphQuery) -> Result<GraphVi
     })
 }
 
+/// One person of a family tree. Mirrored by `src/features/graph/api/graph-api.ts`.
+#[derive(Debug, Serialize)]
+pub struct RelativeView {
+    #[serde(flatten)]
+    pub entity: EntityRef,
+    pub generation: i8,
+    pub kin: Kin,
+    pub gender: Option<Gender>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ParentLink {
+    pub parent: EntityId,
+    pub child: EntityId,
+    pub tie: TypeKey,
+}
+
+#[derive(Debug, Serialize)]
+pub struct FamilyTreeView {
+    pub members: Vec<RelativeView>,
+    pub parents: Vec<ParentLink>,
+    pub partners: Vec<(EntityId, EntityId)>,
+}
+
+pub fn family_tree(workspace: &Workspace, focus: EntityId) -> Result<FamilyTreeView, CommandError> {
+    workspace.read(|project| {
+        let reader = project.reader();
+        let labels = type_labels(&reader)?;
+        resolve(&reader, &labels, &focus)?;
+        let ties = Reader::<FamilyTie>::list(&reader)?;
+        let partnerships = Reader::<Partnership>::list(&reader)?;
+        let genders: BTreeMap<EntityId, Gender> = Reader::<BeingProfile>::list(&reader)?
+            .into_iter()
+            .filter_map(|profile| Some((profile.entity, Gender::from_words(&profile.gender?)?)))
+            .collect();
+        let mut members = relatives(focus, &ties, &partnerships)
+            .into_iter()
+            .map(|relative| {
+                Ok(RelativeView {
+                    entity: resolve(&reader, &labels, &relative.entity)?,
+                    generation: relative.generation,
+                    kin: relative.kin,
+                    gender: genders.get(&relative.entity).copied(),
+                })
+            })
+            .collect::<Result<Vec<_>, CommandError>>()?;
+        members.sort_by_key(|member| member.entity.name.to_lowercase());
+        let shown = |id: &EntityId| members.iter().any(|member| member.entity.id == *id);
+        let parents = ties
+            .into_iter()
+            .filter(|tie| shown(&tie.parent) && shown(&tie.child))
+            .map(|tie| ParentLink {
+                parent: tie.parent,
+                child: tie.child,
+                tie: tie.kind,
+            })
+            .collect();
+        let partners = partnerships
+            .iter()
+            .filter(|pair| shown(&pair.first) && shown(&pair.second))
+            .map(|pair| (pair.first, pair.second))
+            .collect();
+        Ok(FamilyTreeView {
+            members,
+            parents,
+            partners,
+        })
+    })
+}
+
 #[cfg(test)]
 #[allow(clippy::expect_used)] // Fixtures fail the test loudly.
 mod tests {
-    use ontara_core::{GraphEdgeKind, Lifecycle, Temporal, TypeKey};
+    use ontara_core::{
+        FamilyTie, GraphEdgeKind, Lifecycle, Membership, Temporal, Timestamp, TypeKey,
+    };
 
     use super::*;
     use crate::entity::{NewEntity, create};
@@ -122,6 +199,48 @@ mod tests {
             graph.edges[0].kind,
             GraphEdgeKind::Relationship { .. }
         ));
+    }
+
+    #[test]
+    fn family_ties_and_memberships_are_edges_the_author_can_switch_off() {
+        let (_directory, workspace) = workspace_with_project();
+        let ayla = entity(&workspace, "character", "Ayla");
+        let bren = entity(&workspace, "character", "Bren");
+        let order = entity(&workspace, "faction", "The Order");
+        workspace
+            .record("dossier.save", |project| {
+                let now = Timestamp::now();
+                let kind = TypeKey::new("biological").expect("a valid key");
+                project.edit(|editor| {
+                    editor.add_family_tie(FamilyTie::new(bren, ayla, kind, now))?;
+                    editor.add_membership(Membership::new(order, ayla, now))
+                })?;
+                Ok(())
+            })
+            .expect("records");
+
+        let mut query = GraphQuery::around(ayla);
+        let graph = neighborhood(&workspace, &query).expect("explores");
+        assert!(
+            graph.edges.iter().any(
+                |edge| edge.source == bren && matches!(edge.kind, GraphEdgeKind::Parent { .. })
+            )
+        );
+        assert!(
+            graph
+                .edges
+                .iter()
+                .any(|edge| edge.target == order && edge.kind == GraphEdgeKind::Membership)
+        );
+
+        query.include_family = false;
+        query.include_factions = false;
+        assert!(
+            neighborhood(&workspace, &query)
+                .expect("explores")
+                .edges
+                .is_empty()
+        );
     }
 
     #[test]

@@ -150,12 +150,12 @@ export const catalogTexts = {
       es: 'Nada lo usa, así que se puede quitar sin riesgo.',
     },
     removeInUse: {
-      en: 'It is still used by {count} record(s). Stop using it before removing it.',
-      es: 'Aún lo usan {count} registro(s). Deja de usarlo antes de quitarlo.',
+      en: 'It is still used by {count} {count|record|records}. Stop using it before removing it.',
+      es: 'Aún lo usan {count} {count|registro|registros}. Deja de usarlo antes de quitarlo.',
     },
     removePropertyInUse: {
-      en: '{count} value(s) are recorded for this trait.',
-      es: 'Hay {count} valor(es) registrado(s) para este rasgo.',
+      en: '{count} {count|value is|values are} recorded for this trait.',
+      es: 'Hay {count} {count|valor registrado|valores registrados} para este rasgo.',
     },
     removeWithValues: { en: 'Remove with its values', es: 'Quitar con sus valores' },
   },

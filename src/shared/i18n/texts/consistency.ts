@@ -15,9 +15,12 @@ export const consistencyTexts = {
     },
     rerun: { en: 'Re-run Rules', es: 'Re-ejecutar Reglas' },
     affects: { en: 'Affects', es: 'Afecta' },
-    errors: { en: '{count} error(s)', es: '{count} error(es)' },
-    warnings: { en: '{count} warning(s)', es: '{count} advertencia(s)' },
-    infos: { en: '{count} note(s)', es: '{count} nota(s)' },
+    errors: { en: '{count} {count|error|errors}', es: '{count} {count|error|errores}' },
+    warnings: {
+      en: '{count} {count|warning|warnings}',
+      es: '{count} {count|advertencia|advertencias}',
+    },
+    infos: { en: '{count} {count|note|notes}', es: '{count} {count|nota|notas}' },
     examined: {
       en: 'Checked {entities} entities, {relationships} relationships, {appearances} appearances, {events} events',
       es: 'Revisadas {entities} entidades, {relationships} relaciones, {appearances} apariciones, {events} eventos',
@@ -98,8 +101,8 @@ export const consistencyTexts = {
     },
     rule_office_overfilled: { en: 'More holders than seats', es: 'Más titulares que puestos' },
     explain_office_overfilled: {
-      en: '{subject}: the office "{office}" has {seats} seat(s) but {holders} holders at once.',
-      es: '{subject}: el cargo «{office}» tiene {seats} puesto(s) pero {holders} titulares a la vez.',
+      en: '{subject}: the office "{office}" has {seats} {seats|seat|seats} but {holders} holders at once.',
+      es: '{subject}: el cargo «{office}» tiene {seats} {seats|puesto|puestos} pero {holders} titulares a la vez.',
     },
     rule_section_not_placed: {
       en: 'Section outside the structure',

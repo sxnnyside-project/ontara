@@ -276,6 +276,14 @@ impl ModelQueries for SqliteModel<'_> {
         )
     }
 
+    fn partnership_by_second(&self, entity: &EntityId) -> Result<Vec<Partnership>, StorageError> {
+        self.select(
+            &format!("{PARTNERSHIP} WHERE t.second_id = ?1 ORDER BY t.created_at, t.id"),
+            [entity.to_string()],
+            partnership,
+        )
+    }
+
     fn deity_domain_by_deity(&self, entity: &EntityId) -> Result<Vec<DeityDomain>, StorageError> {
         self.select(
             &format!("{DEITY_DOMAIN} WHERE t.deity_id = ?1 ORDER BY t.id"),
@@ -429,6 +437,14 @@ impl ModelQueries for SqliteModel<'_> {
     fn membership_by_faction(&self, entity: &EntityId) -> Result<Vec<Membership>, StorageError> {
         self.select(
             &format!("{MEMBERSHIP} WHERE t.faction_id = ?1 ORDER BY t.created_at, t.id"),
+            [entity.to_string()],
+            membership,
+        )
+    }
+
+    fn membership_by_member(&self, entity: &EntityId) -> Result<Vec<Membership>, StorageError> {
+        self.select(
+            &format!("{MEMBERSHIP} WHERE t.member_id = ?1 ORDER BY t.created_at, t.id"),
             [entity.to_string()],
             membership,
         )

@@ -24,7 +24,10 @@ export function toggleLocale(): void {
   currentLocale = currentLocale === 'es' ? 'en' : 'es';
 }
 
-/** A text of the interface, with `{name}` placeholders replaced by `params`. */
+/**
+ * A text of the interface, with `{name}` placeholders replaced by `params` and
+ * `{name|one|many}` choosing the word that agrees with that number.
+ */
 export function t(key: TranslationKey, params?: Record<string, string | number>): string {
   const [section, field] = key.split('.') as [string, string];
   const translation = texts[section]?.[field];
@@ -32,6 +35,9 @@ export function t(key: TranslationKey, params?: Record<string, string | number>)
 
   let value = translation[currentLocale];
   if (params) {
+    value = value.replace(/\{(\w+)\|([^|{}]*)\|([^{}]*)\}/g, (_, name, one, many) =>
+      Number(params[name]) === 1 ? one : many,
+    );
     for (const [name, replacement] of Object.entries(params)) {
       value = value.replaceAll(`{${name}}`, String(replacement));
     }

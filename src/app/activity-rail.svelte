@@ -39,6 +39,7 @@ const main = $derived<Item[]>([
     title: t('tabs.graph'),
     icon: 'i-mingcute:git-branch-line',
   },
+  { key: 'table', label: t('rail.table'), title: t('tabs.table'), icon: 'i-mingcute:table-2-line' },
   { key: 'matrix', label: t('rail.matrix'), title: t('tabs.matrix'), icon: 'i-mingcute:grid-line' },
   {
     key: 'timeline',

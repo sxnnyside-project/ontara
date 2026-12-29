@@ -13,6 +13,7 @@ mod manifest;
 mod migration;
 mod project;
 mod proposals;
+mod spreadsheet;
 mod sqlite_model;
 
 pub use asset_import::ImportedAsset;
@@ -25,4 +26,5 @@ pub use manifest::{FORMAT_VERSION, ProjectManifest};
 pub use migration::latest_schema_version;
 pub use project::{MigrationPolicy, Project, schema_version_of};
 pub use proposals::AiPolicy;
+pub use spreadsheet::{Sheet, read_spreadsheet};
 pub use sqlite_model::SqliteModel;

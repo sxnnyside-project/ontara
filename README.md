@@ -4,7 +4,7 @@
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![MSRV](https://img.shields.io/badge/MSRV-1.90-orange)
+![MSRV](https://img.shields.io/badge/MSRV-1.94-orange)
 [![CI](https://github.com/sxnnyside-project/ontara/workflows/CI/badge.svg)](https://github.com/sxnnyside-project/ontara/actions)
 
 <p align="center">
@@ -74,6 +74,7 @@ just install
 just dev          # run the desktop app with hot reload
 just check        # the full quality gate (also run by CI and the pre-commit hook)
 just test         # frontend and Rust test suites
+just app          # macOS: build Ontara.app (unsigned)
 just build        # compile the frontend and the release binary
 ```
 

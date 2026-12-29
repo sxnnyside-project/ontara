@@ -1,5 +1,4 @@
 <script lang="ts">
-import { definitionLabel, groupLabel } from './property-labels';
 import { t } from '@/shared/i18n';
 import type {
   EntityRef,
@@ -11,6 +10,7 @@ import type {
   TypeKey,
 } from '@/shared/model';
 import { EmptyState } from '@/shared/ui';
+import { definitionLabel, groupLabel } from './property-labels';
 import PropertyValueRow from './property-value-row.svelte';
 
 interface Props {
@@ -98,7 +98,7 @@ function valuesOf(definition: PropertyDefinition): PropertyValue[] {
           {section.label}
         </h3>
         {#each section.definitions as definition (definition.id)}
-          {@const current = valuesOf(definition)}
+          {const current = $derived(valuesOf(definition))}
           <div class="flex flex-col gap-1.5">
             <div class="flex items-baseline gap-2">
               <span class="text-xs font-medium text-[var(--color-text-primary)]">{definitionLabel(definition)}</span>

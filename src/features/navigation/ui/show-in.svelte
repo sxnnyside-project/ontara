@@ -1,6 +1,6 @@
 <script lang="ts">
 import { t } from '@/shared/i18n';
-import { type ViewKey, navigation } from '../state/navigation.svelte';
+import { navigation, type ViewKey } from '../state/navigation.svelte';
 
 interface Props {
   /** Views to offer; the one being shown is left out. */
@@ -24,7 +24,7 @@ const labels: Partial<Record<ViewKey, { label: () => string; icon: string }>> = 
       {t('showIn.title')}
     </span>
     {#each views.filter((view) => view !== navigation.view) as view (view)}
-      {@const item = labels[view]}
+      {const item = $derived(labels[view])}
       {#if item}
         <button
           type="button"

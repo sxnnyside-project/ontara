@@ -13,13 +13,7 @@ import type {
 } from '@/shared/model';
 
 export type NameKind =
-  | 'alias'
-  | 'epithet'
-  | 'birth_name'
-  | 'former_name'
-  | 'title'
-  | 'translation'
-  | 'nickname';
+  'alias' | 'epithet' | 'birth_name' | 'former_name' | 'title' | 'translation' | 'nickname';
 
 /** A name an entity has had or is known by. Mirrors `EntityName` in `ontara-core`. */
 export interface EntityName {

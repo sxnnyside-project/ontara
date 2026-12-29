@@ -18,6 +18,10 @@ dev:
 build:
     bun run tauri build --no-bundle
 
+# macOS: build Ontara.app into src-tauri/target/release/bundle/macos (unsigned).
+app:
+    bun run tauri build --bundles app
+
 # Run the frontend and Rust test suites.
 test:
     bun run test

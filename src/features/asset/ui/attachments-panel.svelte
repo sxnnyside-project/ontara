@@ -6,9 +6,9 @@ import { notices } from '@/shared/notice';
 import { revision } from '@/shared/revision';
 import { Button, ConfirmDialog, Dialog, EmptyState, SelectField, TextField } from '@/shared/ui';
 import {
-  attachAsset,
   type AssetView,
   type AttachmentView,
+  attachAsset,
   detachAsset,
   importAsset,
   listAssets,
@@ -122,7 +122,7 @@ async function detach() {
     <div class="grid gap-3 grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
       {#each attachments as item (item.attachment.id)}
         <div class="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-panel)] overflow-hidden flex flex-col">
-          <button type="button" onclick={() => onopen(item.asset.id)} class="h-24 p-0 border-0 cursor-pointer bg-transparent">
+          <button type="button" aria-label={item.asset.name} onclick={() => onopen(item.asset.id)} class="h-24 p-0 border-0 cursor-pointer bg-transparent">
             <AssetPreview
               entity={item.asset.id}
               mediaType={item.file?.media_type ?? null}

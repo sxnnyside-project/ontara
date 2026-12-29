@@ -1,4 +1,3 @@
-import type { Instant } from './temporal';
 import type {
   EntityId,
   PropertyDefinitionId,
@@ -7,6 +6,7 @@ import type {
   Timestamp,
   TypeKey,
 } from './ids';
+import type { Instant } from './temporal';
 
 export interface ChoiceOption {
   key: TypeKey;
@@ -25,8 +25,7 @@ export type PropertyDataType =
 
 /** Mirrors `PropertyOwner` in `ontara-core`. */
 export type PropertyOwner =
-  | { kind: 'entity_type'; key: TypeKey }
-  | { kind: 'relationship_type'; key: TypeKey };
+  { kind: 'entity_type'; key: TypeKey } | { kind: 'relationship_type'; key: TypeKey };
 
 /** A trait, characteristic or attribute that records of a type can carry. */
 export interface PropertyDefinition {
@@ -60,8 +59,7 @@ export type PropertyContent =
   | { type: 'choice'; value: TypeKey };
 
 export type PropertyValueOwner =
-  | { kind: 'entity'; id: EntityId }
-  | { kind: 'relationship'; id: RelationshipId };
+  { kind: 'entity'; id: EntityId } | { kind: 'relationship'; id: RelationshipId };
 
 /** One recorded value of a property. */
 export interface PropertyValue {

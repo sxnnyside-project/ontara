@@ -12,17 +12,17 @@ import {
   getDossier,
   getDossierSection,
   removeDossierRecord,
+  saveDossierRecord,
 } from '../api/dossier-api';
 import {
   blankRecord,
   cleanRecord,
-  describeRecord,
   type DossierLabels,
+  describeRecord,
   missingFields,
   sectionOf,
 } from '../state/dossier-model';
 import type { SectionDef } from '../state/dossier-schema';
-import { saveDossierRecord } from '../api/dossier-api';
 import FieldInput from './field-input.svelte';
 import RecordDialog from './record-dialog.svelte';
 
@@ -165,7 +165,7 @@ const sections = $derived(
   {/if}
 
   {#each sections as { data, def } (def.key)}
-    {@const title = tDynamic(`dossierSections.${def.key}`, def.key)}
+    {const title = $derived(tDynamic(`dossierSections.${def.key}`, def.key))}
     <section class="flex flex-col gap-3" aria-label={title}>
       <SectionHeading {title} count={def.shape === 'profile' ? undefined : data.records.length}>
         {#snippet actions()}
@@ -181,8 +181,8 @@ const sections = $derived(
       </p>
 
       {#if def.shape === 'profile'}
-        {@const stored = data.records[0]}
-        {@const draft = profileDraft(def, stored)}
+        {const stored = $derived(data.records[0])}
+        {const draft = $derived(profileDraft(def, stored))}
         <div class="grid gap-3 md:grid-cols-2">
           {#each def.fields as field (field.name)}
             <FieldInput
@@ -210,7 +210,7 @@ const sections = $derived(
       {:else}
         <ul class="m-0 p-0 list-none flex flex-col divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
           {#each data.records as record}
-            {@const line = describeRecord(def, record, labels)}
+            {const line = $derived(describeRecord(def, record, labels))}
             <li class="flex items-center gap-3 py-2 min-h-10">
               <div class="flex-1 min-w-0">
                 <div class="text-sm truncate">{line.title}</div>

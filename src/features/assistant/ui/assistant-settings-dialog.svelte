@@ -9,6 +9,7 @@ import {
   SectionHeading,
   SelectField,
   TextField,
+  ConfirmDialog,
 } from '@/shared/ui';
 import {
   getPolicy,
@@ -38,6 +39,9 @@ let failure = $state<string | null>(null);
 let result = $state<string | null>(null);
 let draft = $state<ProviderInput | null>(null);
 let busy = $state(false);
+
+/** The provider the author is being asked about before its key is deleted. */
+let removing = $state<Provider | null>(null);
 
 async function load() {
   try {
@@ -188,7 +192,7 @@ function kindChanged(kind: ProviderKind) {
             </span>
             <Button size="sm" variant="ghost" disabled={busy} onclick={() => test(provider)}>{t('assistant.test')}</Button>
             <Button size="sm" variant="ghost" onclick={() => begin(provider)}>{t('common.edit')}</Button>
-            <Button size="sm" variant="ghost" onclick={() => remove(provider)}>{t('assistant.removeProvider')}</Button>
+            <Button size="sm" variant="ghost" onclick={() => (removing = provider)}>{t('assistant.removeProvider')}</Button>
           </li>
         {/each}
       </ul>
@@ -225,3 +229,19 @@ function kindChanged(kind: ProviderKind) {
     <Button variant="ghost" onclick={onclose}>{t('data.close')}</Button>
   {/snippet}
 </Dialog>
+
+{#if removing}
+  <ConfirmDialog
+    title={t('assistant.removeProviderTitle', { name: removing.name })}
+    confirmLabel={t('assistant.removeProviderConfirm')}
+    danger
+    onconfirm={() => {
+      const provider = removing;
+      removing = null;
+      if (provider) void remove(provider);
+    }}
+    oncancel={() => (removing = null)}
+  >
+    <p class="m-0 text-xs">{t('assistant.removeProviderHint')}</p>
+  </ConfirmDialog>
+{/if}

@@ -18,3 +18,13 @@ export function formatBytes(bytes: number): string {
   }
   return `${value.toFixed(value < 10 ? 1 : 0)} ${units[unit]}`;
 }
+
+/** The attachment purpose that marks a character's full illustration, shown large on its page. */
+export const FULLART = 'fullart';
+
+/** The first attachment marked as full art, however the author capitalized it. */
+export function findFullart<T extends { attachment: { purpose: string | null } }>(
+  attachments: readonly T[],
+): T | undefined {
+  return attachments.find((item) => item.attachment.purpose?.trim().toLowerCase() === FULLART);
+}

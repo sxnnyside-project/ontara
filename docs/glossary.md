@@ -47,6 +47,8 @@ One concept, one term, across code, files, tests and docs. Add a term in the sam
 | Catalog entry | One configurable row of a catalog: an entity type, relationship type, canon state, editorial level, appearance kind, property or vocabulary term. Its key never changes; its label may. |
 | Section | A place in the editorial structure: a volume, part, chapter or scene, each also an entity. |
 | Connection | One link between an entity and another, in either direction: a relationship, an appearance, event participation, an attachment or a section. |
+| Full art | The complete illustration of a character: an attachment with the purpose `fullart`, attached by hand and shown large. Not a portrait or thumbnail. |
+| Spreadsheet import | Turning the rows of Excel, OpenDocument or CSV sheets into characters, each column mapped by the author. A character already there is skipped or, on request, updated; an update removes nothing. One undo removes it. |
 | Asset import | Copying a file into the project's `assets/`, deduplicated by content, and registering it as an asset entity. |
 | Graph | The neighborhood of an entity: entities within a number of steps and the links between them. |
 | Appearance matrix | Entities against sections or events, showing how each is present, absent or unrecorded. |

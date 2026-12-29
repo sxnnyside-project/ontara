@@ -16,13 +16,14 @@ use serde::Serialize;
 use crate::appearance::Appearance;
 use crate::appearance_kind::AppearanceKind;
 use crate::asset::Attachment;
-use crate::being::{BeingProfile, FamilyTie};
+use crate::being::{BeingProfile, FamilyTie, Partnership};
 use crate::canon_state::CanonState;
 use crate::editorial_node::EditorialNode;
 use crate::entity::Entity;
 use crate::entity_type::EntityType;
 use crate::event::EventCausality;
 use crate::event_detail::EventDetail;
+use crate::faction::Membership;
 use crate::identifier::EntityId;
 use crate::polity::{Office, OfficeTenure};
 use crate::property_definition::PropertyDefinition;
@@ -214,6 +215,8 @@ pub struct Snapshot {
     pub causalities: Vec<EventCausality>,
     pub profiles: Vec<BeingProfile>,
     pub family_ties: Vec<FamilyTie>,
+    pub memberships: Vec<Membership>,
+    pub partnerships: Vec<Partnership>,
     pub offices: Vec<Office>,
     pub tenures: Vec<OfficeTenure>,
     pub definitions: Vec<PropertyDefinition>,
@@ -236,6 +239,8 @@ impl Snapshot {
             causalities: Reader::<EventCausality>::list(reader)?,
             profiles: Reader::<BeingProfile>::list(reader)?,
             family_ties: Reader::<FamilyTie>::list(reader)?,
+            memberships: Reader::<Membership>::list(reader)?,
+            partnerships: Reader::<Partnership>::list(reader)?,
             offices: Reader::<Office>::list(reader)?,
             tenures: Reader::<OfficeTenure>::list(reader)?,
             definitions: Reader::<PropertyDefinition>::list(reader)?,

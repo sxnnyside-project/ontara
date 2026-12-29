@@ -1,5 +1,5 @@
-import type { TypeKey } from '@/shared/model';
 import { getLocale, tDefault } from '@/shared/i18n';
+import type { TypeKey } from '@/shared/model';
 import { type Catalog, getCatalog } from '../api/catalog-api';
 import { emptyCatalog, labelOf, mapCatalogLabels, typeChain } from './catalog-model';
 
@@ -48,6 +48,13 @@ class CatalogState {
     const found = this.data.relationship_types.find((candidate) => candidate.key === key);
     if (!found) return key;
     return outgoing ? found.label : (found.inverse_label ?? found.label);
+  }
+
+  termLabel(vocabulary: string, key: TypeKey): string {
+    const found = this.data.vocabulary_terms.find(
+      (term) => term.vocabulary === vocabulary && term.key === key,
+    );
+    return found?.label ?? key;
   }
 
   /** The type and its ancestors, nearest first. */

@@ -148,6 +148,7 @@ pub trait ModelQueries: Repository {
     fn family_tie_by_parent(&self, entity: &EntityId) -> Result<Vec<FamilyTie>, Self::Error>;
     fn family_tie_by_child(&self, entity: &EntityId) -> Result<Vec<FamilyTie>, Self::Error>;
     fn partnership_by_first(&self, entity: &EntityId) -> Result<Vec<Partnership>, Self::Error>;
+    fn partnership_by_second(&self, entity: &EntityId) -> Result<Vec<Partnership>, Self::Error>;
     fn deity_domain_by_deity(&self, entity: &EntityId) -> Result<Vec<DeityDomain>, Self::Error>;
     fn place_containment_by_child(
         &self,
@@ -184,6 +185,7 @@ pub trait ModelQueries: Repository {
         entity: &EntityId,
     ) -> Result<Vec<FactionParent>, Self::Error>;
     fn membership_by_faction(&self, entity: &EntityId) -> Result<Vec<Membership>, Self::Error>;
+    fn membership_by_member(&self, entity: &EntityId) -> Result<Vec<Membership>, Self::Error>;
     fn culture_practice_by_culture(
         &self,
         entity: &EntityId,

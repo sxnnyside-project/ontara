@@ -52,7 +52,10 @@ export const timelineTexts = {
       en: 'The work tells this after something that happens later.',
       es: 'La obra cuenta esto después de algo que ocurre más tarde.',
     },
-    participants: { en: '{count} participant(s)', es: '{count} participante(s)' },
+    participants: {
+      en: '{count} {count|participant|participants}',
+      es: '{count} {count|participante|participantes}',
+    },
     toldIn: { en: 'told in {sections}', es: 'contado en {sections}' },
     notTold: { en: 'not told yet', es: 'aún sin contar' },
     causedBy: { en: 'caused by {events}', es: 'causado por {events}' },

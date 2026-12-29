@@ -1,6 +1,7 @@
 <script lang="ts">
 import { project } from '@/features/project';
 import { getLocale, t, toggleLocale } from '@/shared/i18n';
+import { isMac, MOD } from '@/shared/platform';
 import { Button, Kbd } from '@/shared/ui';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 const { dark, onsearch, onsettings, onclose, ontheme }: Props = $props();
 </script>
 
-<header class="h-11 shrink-0 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-panel)]/90 backdrop-blur-md px-3 flex items-center gap-3">
+<header data-tauri-drag-region="deep" class="h-11 shrink-0 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-panel)]/90 backdrop-blur-md flex items-center gap-3 {isMac ? 'pl-22 pr-3' : 'px-3'}">
   <div class="flex items-center gap-2 min-w-0 w-[18rem]">
     <span class="i-mingcute:earth-2-line w-5 h-5 text-[var(--color-crown-red-text)] shrink-0"></span>
     <button
@@ -35,7 +36,7 @@ const { dark, onsearch, onsettings, onclose, ontheme }: Props = $props();
   >
     <span class="i-mingcute:search-line w-3.5 h-3.5"></span>
     <span class="flex-1 text-left truncate">{t('shell.searchPrompt')}</span>
-    <Kbd>{t('common.searchShortcut')}</Kbd>
+    <Kbd>{MOD}K</Kbd>
   </button>
 
   <div class="flex items-center gap-0.5 w-[18rem] justify-end">

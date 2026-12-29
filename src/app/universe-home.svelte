@@ -16,10 +16,11 @@ import {
 } from '@/features/project';
 import { toCommandError } from '@/shared/backend';
 import { getLocale, t } from '@/shared/i18n';
-import { notices } from '@/shared/notice';
 import { typeLabelOf } from '@/shared/model';
+import { notices } from '@/shared/notice';
+import { MOD } from '@/shared/platform';
 import { revision } from '@/shared/revision';
-import { Button, EmptyState, SectionHeading, entityIcon } from '@/shared/ui';
+import { Button, EmptyState, entityIcon, SectionHeading } from '@/shared/ui';
 
 interface Props {
   onopen: (id: string) => void;
@@ -193,7 +194,7 @@ function hideSteps() {
             </SectionHeading>
             <ol class="m-0 p-0 list-none flex flex-col gap-1.5">
               {#each steps as step (step.key)}
-                {@const act = STEP_ACTIONS[step.key]}
+                {const act = $derived(STEP_ACTIONS[step.key])}
                 <li class="flex items-start gap-2">
                   <span
                     class="mt-0.5 w-4 h-4 shrink-0 {step.done ? 'i-mingcute:check-circle-line text-[var(--color-canon-established)]' : 'i-mingcute:add-circle-line text-[var(--color-text-muted)]'}"
@@ -228,7 +229,7 @@ function hideSteps() {
             </div>
           {/if}
           <Button variant="primary" icon="i-mingcute:add-line" onclick={oncreate}>{t('navigator.newEntity')}</Button>
-          <p class="m-0 text-[11px] text-[var(--color-text-muted)]">{t('home.pickHint')}</p>
+          <p class="m-0 text-[11px] text-[var(--color-text-muted)]">{t('home.pickHint', { shortcut: `${MOD}K` })}</p>
         </section>
       </div>
     {/if}

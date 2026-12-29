@@ -44,6 +44,7 @@
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
 
   /* Dark Theme (Default - Archival Midnight) */
+  color-scheme: dark;
   --color-surface-base: #0c0e12;
   --color-surface-panel: #13161c;
   --color-surface-elevated: #1a1e26;
@@ -109,6 +110,7 @@
 /* Light Theme (Archival Paper / Crown Galley) */
 [data-theme='light'],
 .theme-light {
+  color-scheme: light;
   --color-surface-base: #f8f6f0;
   --color-surface-panel: #efece4;
   --color-surface-elevated: #e6e2d8;
@@ -225,22 +227,22 @@ samp,
   letter-spacing: -0.02em;
 }
 
-/* Scrollbars for Desktop Studio */
-::-webkit-scrollbar {
+/* Scrollbars for Desktop Studio. macOS keeps its own overlay scrollbars. */
+:root:not([data-platform='mac']) ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-::-webkit-scrollbar-track {
+:root:not([data-platform='mac']) ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
+:root:not([data-platform='mac']) ::-webkit-scrollbar-thumb {
   background: var(--color-border-subtle);
   border-radius: var(--radius-full);
 }
 
-::-webkit-scrollbar-thumb:hover {
+:root:not([data-platform='mac']) ::-webkit-scrollbar-thumb:hover {
   background: var(--color-border-strong);
 }
 

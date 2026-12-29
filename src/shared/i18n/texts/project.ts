@@ -37,7 +37,7 @@ export const projectTexts = {
     browseFolder: { en: 'Browse folder…', es: 'Examinar carpeta…' },
     noLocation: { en: 'No folder chosen', es: 'Ninguna carpeta elegida' },
     destinationPreview: { en: 'Project folder:', es: 'Carpeta del proyecto:' },
-    createAction: { en: 'Found Project', es: 'Fundar Proyecto' },
+    createAction: { en: 'Create project', es: 'Crear proyecto' },
     openTitle: { en: 'Open project', es: 'Abrir un proyecto' },
     openHint: {
       en: 'Choose an existing .ontara folder to continue working on it.',

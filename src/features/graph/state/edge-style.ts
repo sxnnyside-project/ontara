@@ -31,7 +31,14 @@ export const PALETTE: readonly string[] = [
 export const PARTICIPATION = 'participation';
 export const LOCATION = 'location';
 
+export const PARENT = 'parent';
+export const PARTNERSHIP = 'partnership';
+export const MEMBERSHIP = 'membership';
+
 const EVENT_STYLES: Record<string, EdgeStyle> = {
+  [PARENT]: { color: '#d9a441', pattern: 'solid', mark: 'diamond' },
+  [PARTNERSHIP]: { color: '#d9a441', pattern: 'dashed', mark: 'bar' },
+  [MEMBERSHIP]: { color: '#7a9e7e', pattern: 'dotted', mark: 'square' },
   [PARTICIPATION]: { color: '#8c94a3', pattern: 'dotted', mark: 'circle' },
   [LOCATION]: { color: '#8c94a3', pattern: 'dashed', mark: 'square' },
 };

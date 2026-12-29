@@ -45,14 +45,14 @@ function toggle(id: string) {
 
 <div class="flex flex-col gap-0.5">
   {#each rows as { node, depth } (node.section.entity.id)}
-    {@const id = node.section.entity.id}
+    {const id = $derived(node.section.entity.id)}
     <div class="flex items-center" style="padding-left: {depth * 0.75}rem">
       {#if node.children.length > 0}
         <button
           type="button"
           aria-label={collapsed.has(id) ? t('structure.expand') : t('structure.collapse')}
           onclick={() => toggle(id)}
-          class="bg-transparent border-0 p-0.5 cursor-pointer text-[var(--color-text-muted)]"
+          class="min-w-[24px] min-h-[24px] bg-transparent border-0 p-0.5 cursor-pointer text-[var(--color-text-muted)]"
         >
           <span class="{collapsed.has(id) ? 'i-mingcute:right-line' : 'i-mingcute:down-line'} w-3 h-3"></span>
         </button>

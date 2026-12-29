@@ -6,13 +6,13 @@ import {
   Button,
   CheckField,
   Dialog,
+  entityIcon,
   SelectField,
   TextField,
-  entityIcon,
 } from '@/shared/ui';
 import type { EntityRole, EntityType } from '../api/catalog-api';
-import { defineEntry, updateEntry } from '../state/catalog-actions';
 import { catalog } from '../state/catalog.svelte';
+import { defineEntry, updateEntry } from '../state/catalog-actions';
 import { isValidKey, keyFromLabel } from '../state/catalog-model';
 import CatalogRow from './catalog-row.svelte';
 import RemoveEntryDialog from './remove-entry-dialog.svelte';

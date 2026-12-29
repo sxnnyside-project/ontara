@@ -10,7 +10,7 @@ use crate::type_key::TypeKey;
 
 /// Most entities a graph shows. A larger neighborhood is cut and says so, so a hub never turns
 /// into an unreadable cloud.
-pub const MAX_GRAPH_NODES: usize = 150;
+pub const MAX_GRAPH_NODES: usize = 400;
 
 /// Farthest an exploration walks from its center.
 pub const MAX_GRAPH_DEPTH: u8 = 4;
@@ -36,6 +36,12 @@ pub struct GraphQuery {
     /// Also follow who took part in an event and where it happened.
     #[serde(default = "enabled")]
     pub include_events: bool,
+    /// Also follow family ties and partnerships.
+    #[serde(default = "enabled")]
+    pub include_family: bool,
+    /// Also follow who belongs to which faction.
+    #[serde(default = "enabled")]
+    pub include_factions: bool,
 }
 
 impl GraphQuery {
@@ -46,6 +52,8 @@ impl GraphQuery {
             depth: default_depth(),
             relationship_types: BTreeSet::new(),
             include_events: true,
+            include_family: true,
+            include_factions: true,
         }
     }
 }
@@ -69,6 +77,12 @@ pub enum GraphEdgeKind {
     Participation { role: String },
     /// From the event to the place it happens at.
     Location,
+    /// From the parent to the child.
+    Parent { tie: TypeKey },
+    /// Between two partners; it has no direction.
+    Partnership { partnership: TypeKey },
+    /// From the member to the faction.
+    Membership,
 }
 
 impl GraphEdgeKind {
@@ -77,6 +91,9 @@ impl GraphEdgeKind {
             Self::Relationship { relationship, .. } => format!("relationship:{relationship}"),
             Self::Participation { role } => format!("participation:{role}"),
             Self::Location => "location".to_owned(),
+            Self::Parent { tie } => format!("parent:{tie}"),
+            Self::Partnership { partnership } => format!("partnership:{partnership}"),
+            Self::Membership => "membership".to_owned(),
         }
     }
 }
@@ -144,6 +161,24 @@ fn edge_of(
         }
         ConnectionKind::HostsEvent if query.include_events => {
             (other, current, GraphEdgeKind::Location)
+        }
+        ConnectionKind::ParentOf { tie } if query.include_family => {
+            (current, other, GraphEdgeKind::Parent { tie })
+        }
+        ConnectionKind::ChildOf { tie } if query.include_family => {
+            (other, current, GraphEdgeKind::Parent { tie })
+        }
+        // Undirected: ordered by identifier so both ends report the same edge.
+        ConnectionKind::PartnerOf { partnership } if query.include_family => (
+            current.min(other),
+            current.max(other),
+            GraphEdgeKind::Partnership { partnership },
+        ),
+        ConnectionKind::MemberOf { .. } if query.include_factions => {
+            (current, other, GraphEdgeKind::Membership)
+        }
+        ConnectionKind::HasMember { .. } if query.include_factions => {
+            (other, current, GraphEdgeKind::Membership)
         }
         _ => return None,
     };

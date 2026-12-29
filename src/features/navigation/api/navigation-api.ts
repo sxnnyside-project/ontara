@@ -13,6 +13,11 @@ export type ConnectionKind =
   | { via: 'has_asset'; attachment: string }
   | { via: 'attached_to'; attachment: string }
   | { via: 'property_of'; value: string; definition: string }
+  | { via: 'parent_of'; tie: TypeKey }
+  | { via: 'child_of'; tie: TypeKey }
+  | { via: 'partner_of'; partnership: TypeKey }
+  | { via: 'member_of'; role: string | null }
+  | { via: 'has_member'; role: string | null }
   | { via: 'inside_section' }
   | { via: 'contains_section' };
 

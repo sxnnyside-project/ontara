@@ -2,6 +2,7 @@
 import { toCommandError } from '@/shared/backend';
 import { getLocale, t, toggleLocale } from '@/shared/i18n';
 import { notices } from '@/shared/notice';
+import { theme } from '@/shared/theme';
 import {
   Banner,
   Button,
@@ -11,11 +12,11 @@ import {
   SmokeBackground,
   TextField,
 } from '@/shared/ui';
-import { loadExampleUniverse } from '../api/example-api';
 import { chooseFolder } from '../api/choose-folder';
+import { loadExampleUniverse } from '../api/example-api';
 import { updateUniverse } from '../api/project-api';
-import { joinPath, projectFolderName } from '../state/project-path';
 import { project } from '../state/project.svelte';
+import { joinPath, projectFolderName } from '../state/project-path';
 
 interface Props {
   /** Called once a project is open, so the application can load what it contains. */
@@ -37,17 +38,6 @@ let location = $state<string | null>(null);
 let busy = $state(false);
 let error = $state<string | null>(null);
 let migrating = $state<string | null>(null);
-
-// Dark / Light Theme
-let isDarkTheme = $state(true);
-function toggleTheme() {
-  isDarkTheme = !isDarkTheme;
-  if (isDarkTheme) {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
-}
 
 const target = $derived(location ? joinPath(location, projectFolderName(name)) : null);
 const canCreate = $derived(name.trim() !== '' && location !== null && !busy);
@@ -242,11 +232,11 @@ function handleKeyDown(event: KeyboardEvent) {
           <!-- Theme Toggle -->
           <button
             type="button"
-            onclick={toggleTheme}
-            title={isDarkTheme ? t('common.themeLight') : t('common.themeDark')}
+            onclick={theme.toggle}
+            title={theme.dark ? t('common.themeLight') : t('common.themeDark')}
             class="w-7 h-7 flex items-center justify-center rounded border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] hover:border-[var(--color-border-strong)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
           >
-            {#if isDarkTheme}
+            {#if theme.dark}
               <span class="i-mingcute:sun-line w-3.5 h-3.5"></span>
             {:else}
               <span class="i-mingcute:moon-line w-3.5 h-3.5"></span>

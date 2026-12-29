@@ -24,7 +24,7 @@ test('i18n returns correct translations for Spanish and English', () => {
 
 test('i18n interpolates parameters if provided', () => {
   setLocale('en');
-  expect(t('graphView.steps', { count: 3 })).toBe('3 step(s)');
+  expect(t('graphView.steps', { count: 3 })).toBe('3 steps');
 });
 
 test('every text is written in every language and no key is defined twice', async () => {
@@ -43,4 +43,11 @@ test('every text is written in every language and no key is defined twice', asyn
       }
     }
   }
+});
+
+test('the word after a number agrees with it', () => {
+  setLocale('es');
+  expect(t('consistency.errors', { count: 1 })).toBe('1 error');
+  expect(t('consistency.errors', { count: 0 })).toBe('0 errores');
+  expect(t('consistency.warnings', { count: 2 })).toBe('2 advertencias');
 });

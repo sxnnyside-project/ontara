@@ -9,12 +9,7 @@ import RelationshipTypesPanel from './relationship-types-panel.svelte';
 import VocabulariesPanel from './vocabularies-panel.svelte';
 
 type Section =
-  | 'entity_types'
-  | 'relationship_types'
-  | 'properties'
-  | 'canon_states'
-  | 'levels'
-  | 'vocabularies';
+  'entity_types' | 'relationship_types' | 'properties' | 'canon_states' | 'levels' | 'vocabularies';
 
 let section = $state<Section>('entity_types');
 let createSignal = $state(0);

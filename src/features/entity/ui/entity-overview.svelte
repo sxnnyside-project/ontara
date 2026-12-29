@@ -67,7 +67,7 @@ function removeName(index: number) {
   }}
 >
   <div class="flex flex-col gap-3 min-w-0">
-    <TextField label={t('entity.description')} bind:value={draft.description} multiline rows={16} placeholder={t('entity.descriptionPlaceholder')} />
+    <TextField label={t('entity.description')} bind:value={draft.description} multiline rows={8} placeholder={t('entity.descriptionPlaceholder')} />
     {#if error}
       <p class="m-0 text-xs font-mono text-[var(--color-finding-error)]" role="alert">{error}</p>
     {/if}

@@ -25,6 +25,8 @@ export const relationshipTexts = {
     note: { en: 'Note', es: 'Nota' },
     properties: { en: 'Properties of this relationship', es: 'Propiedades de esta relación' },
     inContext: { en: 'in {name}', es: 'en {name}' },
+    kinTitle: { en: 'Family and factions', es: 'Familia y facciones' },
+    kinHint: { en: 'Edit them in the Data tab.', es: 'Se editan en la pestaña Datos.' },
     noneTitle: { en: 'No relationships', es: 'Sin relaciones' },
     noneHint: {
       en: 'Connect this entity to others with typed, directed relationships.',
